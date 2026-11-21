@@ -46,7 +46,7 @@ action_url: /assets/files/Jung_Lee_CV.pdf
   <section class="cv-section" aria-labelledby="cv-publications">
     <h2 id="cv-publications">Publications</h2>
     <div class="cv-section-content">
-      <h3 class="cv-publication-group">International</h3>
+      <h3 class="cv-publication-group">International Conferences</h3>
       <ol class="cv-publications">
         <li>
           <h4><a href="https://dl.acm.org/doi/10.1145/3830398.3830479">CaseSense: Mapping the Legal Case Landscape with Multi-Dimensional Visual Exploration</a></h4>
@@ -75,7 +75,7 @@ action_url: /assets/files/Jung_Lee_CV.pdf
           <p class="cv-meta"><em>Proceedings of the 38th Annual ACM Symposium on User Interface Software and Technology (UIST '25).</em></p>
         </li>
       </ol>
-      <h3 class="cv-publication-group">Domestic | Korea</h3>
+      <h3 class="cv-publication-group">Domestic Conferences (Korea)</h3>
       <ol class="cv-publications">
         <li>
           <h4><a href="https://www.dbpia.co.kr/journal/articleDetail?nodeId=NODE12745858">Designing an Attribution Retraining-Based LLM Chatbot for Workplace Stress Management in Early-Career Employees</a></h4>
