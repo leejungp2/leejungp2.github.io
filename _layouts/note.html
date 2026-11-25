@@ -1,0 +1,23 @@
+---
+layout: default
+---
+{%- comment -%}
+  English summary page for a study group or learning log (linked from the CV).
+  Front matter: description, format, timeline, group (shown as one meta line),
+  links (label/url/icon). Set `noindex: true` and `sitemap: false` to keep it
+  reachable by link only.
+{%- endcomment -%}
+<article class="app-surface publication-detail project-detail note-detail">
+  <a class="publication-back" href="{{ '/misc/' | relative_url }}">← misc</a>
+  <header class="publication-detail-header">
+    <h1>{{ page.title | escape }}</h1>
+    {% if page.description %}<p class="project-summary">{{ page.description | escape }}</p>{% endif %}
+    <p class="publication-venue project-meta">{{ page.format | escape }}{% if page.timeline %} · {{ page.timeline | escape }}{% endif %}{% if page.group %} · {{ page.group | escape }}{% endif %}</p>
+
+    {% if page.links %}{% include publication-links.html item=page %}{% endif %}
+  </header>
+
+  <div class="project-body">
+    {{ content }}
+  </div>
+</article>

@@ -1402,6 +1402,47 @@ img { max-width: 100%; height: auto; }
 .project-body li + li {
   margin-top: 0.3rem;
 }
+/* coverage tables on /notes/ pages */
+.project-body h3 {
+  margin: 1.5rem 0 0.25rem;
+  font-size: 1rem;
+  font-weight: 600;
+}
+.project-body table {
+  width: 100%;
+  margin: 0.5rem 0 1.25rem;
+  border-collapse: collapse;
+  font-size: 0.9rem;
+}
+.project-body th,
+.project-body td {
+  padding: 0.6rem 0.75rem;
+  border-bottom: 1px solid var(--border);
+  text-align: left;
+  vertical-align: top;
+  line-height: 1.55;
+}
+.project-body th {
+  color: var(--muted-foreground);
+  font-size: 0.75rem;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+.project-body td:first-child {
+  min-width: 10rem;
+  font-weight: 500;
+}
+.project-body td:last-child {
+  color: var(--muted-foreground);
+  white-space: nowrap;
+}
+@media (max-width: 600px) {
+  .project-body table {
+    display: block;
+    overflow-x: auto;
+  }
+}
 @media (max-width: 600px) {
   .publication-list .soft-item {
     display: block;
