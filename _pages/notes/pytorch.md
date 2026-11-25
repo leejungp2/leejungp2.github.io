@@ -5,7 +5,7 @@ description: A study group that worked through a full PyTorch deep learning cour
 permalink: /notes/pytorch/
 format: Weekly study group
 timeline: January – September 2026
-group: Rotating host and presenters
+group: 3 members, rotating host and presenters
 noindex: true
 sitemap: false
 links:
@@ -16,7 +16,7 @@ links:
 
 ## Overview
 
-We worked through Zero to Mastery's *PyTorch for Deep Learning* course
+The three of us worked through Zero to Mastery's *PyTorch for Deep Learning* course
 (learnpytorch.io) module by module, meeting weekly from January to September 2026.
 The course ended with a full replication of the Vision Transformer (ViT) paper.
 
