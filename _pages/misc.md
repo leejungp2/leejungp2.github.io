@@ -11,8 +11,8 @@ description: Learning notes and creative work beyond the lab.
       <p class="misc-note-kicker">Ongoing curiosities</p>
       <h2>Learning Notes</h2>
       <ul class="misc-note-list">
-        <li><a href="https://pinnate-emoji-c00.notion.site/Pytorch-Study-2e5a0c3183f580ae98dce649dfa4f7d5?source=copy_link" target="_blank" rel="noopener">PyTorch Study <span>2026</span></a></li>
-        <li><a href="https://pinnate-emoji-c00.notion.site/mml-study?source=copy_link" target="_blank" rel="noopener">Mathematics for Machine Learning <span>2025</span></a></li>
+        <li><a href="{{ '/notes/pytorch/' | relative_url }}">PyTorch Study <span>2026</span></a></li>
+        <li><a href="{{ '/notes/mml/' | relative_url }}">Mathematics for Machine Learning <span>2025</span></a></li>
         <li><a href="https://github.com/leejungp2/langchain-dart-prj" target="_blank" rel="noopener">LangChain &amp; LangGraph Study <span>2025</span></a></li>
       </ul>
     </div>
