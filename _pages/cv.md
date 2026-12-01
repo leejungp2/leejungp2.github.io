@@ -205,7 +205,7 @@ action_url: /assets/files/Jung_Lee_CV.pdf
         </ul>
       </article>
       <article class="cv-entry">
-        <div class="entry-head"><h3><a href="{{ '/projects/mapsee/' | relative_url }}">mapsee</a> (App Store Application)</h3><span class="entry-date">Feb 2022 - Aug 2023</span></div>
+        <div class="entry-head"><h3>mapsee (App Store Application)</h3><span class="entry-date">Feb 2022 - Aug 2023</span></div>
         <p class="cv-role">Product Manager</p>
         <p class="cv-meta">Location-based diary app built at Happetite (SNU App Development Club) | Seoul, Republic of Korea</p>
         <ul class="cv-bullets">

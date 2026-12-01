@@ -20,7 +20,7 @@ permalink: /blog/:year/:month/:day/:title/
 
 collections:
   projects:
-    output: true
+    output: false   # temporarily hidden; set back to true to publish /projects/:name/
     permalink: /projects/:name/
 
 # `_pages/` is an underscore dir, so Jekyll ignores it unless we include it.
