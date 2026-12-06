@@ -13,7 +13,7 @@ I design and evaluate context-sensitive AI systems that people can understand
 and shape. My research focuses on these areas:
 
 - <span class="text-highlight-pink">**Cognitively aligned AI interfaces.**</span> Designing interfaces that help people structure their evolving goals and communicate changing context to AI.
-- <span class="text-highlight-pink">**Augmenting human cognition.**</span> Building AI that augments human capabilities in sensemaking and creative ideation.
+- <span class="text-highlight-pink">**Augmenting human capabilities.**</span> Building AI to support sensemaking, creative work, and well-being.
 - <span class="text-highlight-pink">**Human agency and decision-making.**</span> Evaluating how AI interactions influence people's judgment, decisions, and actions.
 
 Before graduate school, I studied Psychology and Information Science and Culture
