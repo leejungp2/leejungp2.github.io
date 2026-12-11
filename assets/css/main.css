@@ -134,22 +134,38 @@ body {
   --blue-wash: calc(69% + min(7vw, 6rem)) 8.25rem;
   --peach-wash: 69% 11.75rem;
   --rose-wash: calc(69% - min(6vw, 5rem)) 13.75rem;
+  --blue-wash-scale: 0.94;
+  --peach-wash-scale: 1.12;
+  --rose-wash-scale: 0.9;
   --grain-position: var(--peach-wash);
+}
+body.page-publications:has(.publication-list) {
+  --lower-wash: radial-gradient(ellipse clamp(6rem, 13vw, 11rem) 7rem at 23% 82%, rgb(111 155 241 / 16%), transparent);
 }
 body.page-cv {
   --blue-wash: calc(43% - min(7vw, 6rem)) 12.25rem;
   --peach-wash: calc(43% + min(6vw, 5rem)) 10rem;
   --rose-wash: 43% 8.75rem;
+  --blue-wash-scale: 1.13;
+  --peach-wash-scale: 0.88;
+  --rose-wash-scale: 1;
 }
 body.page-projects {
   --blue-wash: calc(74% - min(6vw, 5rem)) 10rem;
   --peach-wash: calc(74% + min(7vw, 6rem)) 12rem;
   --rose-wash: 73% 14.25rem;
+  --blue-wash-scale: 1;
+  --peach-wash-scale: 0.88;
+  --rose-wash-scale: 1.2;
 }
 body.page-misc {
   --blue-wash: calc(58% + min(6vw, 5rem)) 12.5rem;
   --peach-wash: calc(58% - min(6vw, 5rem)) 12rem;
   --rose-wash: 59% 8.75rem;
+  --blue-wash-scale: 1.04;
+  --peach-wash-scale: 0.9;
+  --rose-wash-scale: 1.13;
+  --lower-wash: radial-gradient(ellipse clamp(6rem, 12vw, 10rem) 6.5rem at 83% 87%, rgb(251 153 118 / 18%), transparent);
 }
 body.page-blog,
 body.page-archives {
@@ -181,9 +197,19 @@ body:not(.is-home)::before {
   pointer-events: none;
   opacity: var(--light-opacity);
   background:
-    radial-gradient(ellipse clamp(9rem, 22vw, 14rem) 9rem at var(--blue-wash), rgb(111 155 241 / 28%), transparent),
-    radial-gradient(ellipse clamp(10rem, 24vw, 16rem) 10rem at var(--peach-wash), rgb(251 153 118 / 30%), transparent),
-    radial-gradient(ellipse clamp(8rem, 20vw, 12rem) 8rem at var(--rose-wash), rgb(225 123 163 / 22%), transparent);
+    radial-gradient(
+      ellipse calc(clamp(9rem, 22vw, 14rem) * var(--blue-wash-scale)) calc(9rem * var(--blue-wash-scale)) at var(--blue-wash),
+      rgb(111 155 241 / 28%), transparent
+    ),
+    radial-gradient(
+      ellipse calc(clamp(10rem, 24vw, 16rem) * var(--peach-wash-scale)) calc(10rem * var(--peach-wash-scale)) at var(--peach-wash),
+      rgb(251 153 118 / 30%), transparent
+    ),
+    radial-gradient(
+      ellipse calc(clamp(8rem, 20vw, 12rem) * var(--rose-wash-scale)) calc(8rem * var(--rose-wash-scale)) at var(--rose-wash),
+      rgb(225 123 163 / 22%), transparent
+    ),
+    var(--lower-wash, none);
   filter: blur(24px);
   animation: film-light-in 850ms ease-out both;
 }
