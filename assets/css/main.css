@@ -21,6 +21,9 @@
   --violet: #8e8ee8;
   --periwinkle: #a9b9ee;
   --peach: #f4b08b;
+  --film-peach: #ee8a66;
+  --film-rose: #d45d95;
+  --film-blue: #658dea;
 
   --font-serif: "Fraunces", Georgia, "Times New Roman", serif;
 
@@ -125,10 +128,12 @@ body > * {
   z-index: 1;
 }
 
-/* Keep each page's color wash near its opening section. */
+/* Anchor each page’s color wash to the viewport. */
 body {
   --wash-x: 68%;
   --wash-y: 12rem;
+  --lower-blue-x: calc(13% + var(--wash-x) / 5);
+  --lower-peach-x: calc(89% - var(--wash-x) / 5);
 }
 body.page-cv {
   --wash-x: 43%;
@@ -158,16 +163,17 @@ body:has(.project-detail) {
 
 body:not(.is-home)::before {
   content: "";
-  position: absolute;
-  inset: 0 0 auto;
-  height: 34rem;
+  position: fixed;
+  inset: 0;
   z-index: -2;
   pointer-events: none;
   opacity: var(--light-opacity);
   background:
-    radial-gradient(ellipse 14rem 9rem at calc(var(--wash-x) + min(8vw, 6rem)) calc(var(--wash-y) - 4rem), rgb(111 155 241 / 28%), transparent),
-    radial-gradient(ellipse 16rem 10rem at var(--wash-x) var(--wash-y), rgb(251 153 118 / 30%), transparent),
-    radial-gradient(ellipse 12rem 8rem at calc(var(--wash-x) - min(7vw, 5rem)) calc(var(--wash-y) + 3rem), rgb(225 123 163 / 22%), transparent);
+    radial-gradient(ellipse 14rem 9rem at calc(var(--wash-x) + min(8vw, 6rem)) calc(var(--wash-y) - 4rem), color-mix(in srgb, var(--film-blue) 28%, transparent), transparent),
+    radial-gradient(ellipse 16rem 10rem at var(--wash-x) var(--wash-y), color-mix(in srgb, var(--film-peach) 30%, transparent), transparent),
+    radial-gradient(ellipse 12rem 8rem at calc(var(--wash-x) - min(7vw, 5rem)) calc(var(--wash-y) + 3rem), color-mix(in srgb, var(--film-rose) 22%, transparent), transparent),
+    radial-gradient(ellipse clamp(7rem, 14vw, 13rem) 8rem at var(--lower-blue-x) 82%, color-mix(in srgb, var(--film-blue) 24%, transparent), transparent),
+    radial-gradient(ellipse clamp(7rem, 12vw, 11rem) 7rem at var(--lower-peach-x) 93%, color-mix(in srgb, var(--film-peach) 26%, transparent), transparent);
   filter: blur(24px);
   animation: film-light-in 850ms ease-out both;
 }
@@ -178,9 +184,8 @@ body.is-home {
 }
 
 .home-lights {
-  position: absolute;
-  inset: 0 0 auto;
-  height: min(100svh, 48rem);
+  position: fixed;
+  inset: 0;
   z-index: -2;
   overflow: hidden;
   pointer-events: none;
@@ -199,30 +204,48 @@ body.is-home {
 }
 .home-light--blue {
   --light-x: 65%;
-  --light-y: 28%;
+  --light-y: 25%;
   --light-size: clamp(15rem, 32vw, 29rem);
-  --light-color: rgb(112 155 245 / 46%);
+  --light-color: color-mix(in srgb, var(--film-blue) 46%, transparent);
   --light-travel: min(12vw, 8rem);
   --light-duration: 24s;
   --light-delay: -3s;
 }
 .home-light--peach {
   --light-x: 53%;
-  --light-y: 40%;
+  --light-y: 37%;
   --light-size: clamp(17rem, 35vw, 32rem);
-  --light-color: rgb(249 137 99 / 57%);
+  --light-color: color-mix(in srgb, var(--film-peach) 57%, transparent);
   --light-travel: max(-11vw, -7rem);
   --light-duration: 29s;
   --light-delay: -12s;
 }
 .home-light--rose {
   --light-x: 41%;
-  --light-y: 53%;
+  --light-y: 48%;
   --light-size: clamp(13rem, 27vw, 24rem);
-  --light-color: rgb(226 100 153 / 43%);
+  --light-color: color-mix(in srgb, var(--film-rose) 43%, transparent);
   --light-travel: min(9vw, 6rem);
   --light-duration: 26s;
   --light-delay: -19s;
+}
+.home-light--lower-blue {
+  --light-x: var(--lower-blue-x);
+  --light-y: 82%;
+  --light-size: clamp(12rem, 23vw, 21rem);
+  --light-color: color-mix(in srgb, var(--film-blue) 29%, transparent);
+  --light-travel: max(-9vw, -6rem);
+  --light-duration: 31s;
+  --light-delay: -8s;
+}
+.home-light--lower-peach {
+  --light-x: var(--lower-peach-x);
+  --light-y: 88%;
+  --light-size: clamp(11rem, 20vw, 18rem);
+  --light-color: color-mix(in srgb, var(--film-peach) 34%, transparent);
+  --light-travel: min(8vw, 6rem);
+  --light-duration: 27s;
+  --light-delay: -17s;
 }
 
 @media (prefers-reduced-motion: no-preference) {
@@ -238,14 +261,17 @@ body.is-home {
 
 body::after {
   content: "";
-  position: absolute;
+  position: fixed;
   inset: 0;
   z-index: -1;
   pointer-events: none;
   background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='256' height='256'%3E%3Cfilter id='grain'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.72' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix type='matrix' values='0 0 0 0 .28 0 0 0 0 .28 0 0 0 0 .28 1.2 0 0 0 -.48'/%3E%3C/filter%3E%3Cpath d='M0 0h256v256H0z' filter='url(%23grain)'/%3E%3C/svg%3E");
   opacity: var(--grain-opacity);
   mix-blend-mode: multiply;
-  mask-image: radial-gradient(ellipse 29rem 21rem at var(--wash-x) var(--wash-y), #000, #0003);
+  mask-image:
+    radial-gradient(ellipse 29rem 21rem at var(--wash-x) var(--wash-y), #000, #0003),
+    radial-gradient(ellipse 15rem 11rem at var(--lower-blue-x) 82%, #0009, transparent),
+    radial-gradient(ellipse 13rem 10rem at var(--lower-peach-x) 93%, #0009, transparent);
 }
 [data-theme="dark"] body::after {
   mix-blend-mode: screen;
