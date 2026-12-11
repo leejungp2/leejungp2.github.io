@@ -739,11 +739,11 @@ img { max-width: 100%; height: auto; }
   min-height: 38px;
   padding: 0.6rem 0.85rem;
   color: var(--foreground);
-  border-color: color-mix(in srgb, var(--blue) 35%, var(--border));
-  background: color-mix(in srgb, var(--blue) 7%, var(--card));
+  border-color: color-mix(in srgb, var(--border) 60%, var(--muted-foreground));
+  background: var(--muted);
 }
 .page-cv .page-header-action:hover {
-  background: color-mix(in srgb, var(--blue) 14%, var(--card));
+  background: color-mix(in srgb, var(--muted-foreground) 12%, var(--muted));
 }
 .cv-document {
   padding: 0;
