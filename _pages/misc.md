@@ -8,7 +8,6 @@ description: Learning notes and creative work beyond the lab.
 <div class="misc-notes-grid">
   <section class="misc-note misc-note-studies">
     <div>
-      <p class="misc-note-kicker">Ongoing curiosities</p>
       <h2>Learning Notes</h2>
       <ul class="misc-note-list">
         <li><a href="{{ '/notes/pytorch/' | relative_url }}">PyTorch Study <span>2026</span></a></li>
@@ -25,7 +24,6 @@ description: Learning notes and creative work beyond the lab.
 
   <section class="misc-note misc-note-hobbies">
     <div>
-      <p class="misc-note-kicker">Outside the lab</p>
       <h2>After Hours</h2>
       <p class="misc-note-copy">I write and record music when I am away from research.</p>
       <a class="misc-note-cta" href="https://soundcloud.com/jjunglee" target="_blank" rel="noopener">Listen on SoundCloud <span aria-hidden="true">↗</span></a>
