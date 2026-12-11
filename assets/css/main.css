@@ -127,48 +127,48 @@ body > * {
   z-index: 1;
 }
 
-/* Position each light independently so the color arrangement varies by page. */
+/* Keep the three washes overlapping while varying their order by page. */
 body {
-  --blue-wash: 80% 16%;
-  --peach-wash: 29% 34%;
-  --rose-wash: 68% 49%;
+  --blue-wash: calc(69% + min(7vw, 6rem)) 8.25rem;
+  --peach-wash: 69% 11.75rem;
+  --rose-wash: calc(69% - min(6vw, 5rem)) 13.75rem;
   --grain-position: var(--peach-wash);
 }
 body.page-cv {
-  --blue-wash: 19% 45%;
-  --peach-wash: 74% 19%;
-  --rose-wash: 42% 15%;
+  --blue-wash: calc(43% - min(7vw, 6rem)) 12.25rem;
+  --peach-wash: calc(43% + min(6vw, 5rem)) 10rem;
+  --rose-wash: 43% 8.75rem;
 }
 body.page-projects {
-  --blue-wash: 45% 17%;
-  --peach-wash: 84% 39%;
-  --rose-wash: 17% 45%;
+  --blue-wash: calc(74% - min(6vw, 5rem)) 10rem;
+  --peach-wash: calc(74% + min(7vw, 6rem)) 12rem;
+  --rose-wash: 73% 14.25rem;
 }
 body.page-misc {
-  --blue-wash: 80% 32%;
-  --peach-wash: 51% 49%;
-  --rose-wash: 23% 18%;
+  --blue-wash: calc(58% + min(6vw, 5rem)) 12.5rem;
+  --peach-wash: calc(58% - min(6vw, 5rem)) 12rem;
+  --rose-wash: 59% 8.75rem;
 }
 body.page-blog,
 body.page-archives {
-  --blue-wash: 47% 46%;
-  --peach-wash: 24% 17%;
-  --rose-wash: 85% 23%;
+  --blue-wash: 53% 13.5rem;
+  --peach-wash: calc(53% - min(7vw, 6rem)) 10rem;
+  --rose-wash: calc(53% + min(5vw, 4rem)) 9.25rem;
 }
 body:has(.publication-detail) {
-  --blue-wash: 89% 42%;
-  --peach-wash: 39% 16%;
-  --rose-wash: 15% 34%;
+  --blue-wash: calc(77% + min(6vw, 5rem)) 12.5rem;
+  --peach-wash: 76% 8.5rem;
+  --rose-wash: calc(76% - min(7vw, 6rem)) 10rem;
 }
 body:has(.project-detail) {
-  --blue-wash: 23% 18%;
-  --peach-wash: 55% 42%;
-  --rose-wash: 84% 20%;
+  --blue-wash: calc(66% - min(5vw, 4rem)) 8.5rem;
+  --peach-wash: 65% 13.25rem;
+  --rose-wash: calc(66% + min(7vw, 6rem)) 9.75rem;
 }
 body:has(.note-detail) {
-  --blue-wash: 17% 41%;
-  --peach-wash: 87% 24%;
-  --rose-wash: 61% 16%;
+  --blue-wash: calc(63% - min(7vw, 6rem)) 11.5rem;
+  --peach-wash: calc(63% + min(7vw, 6rem)) 12.75rem;
+  --rose-wash: 64% 8rem;
 }
 
 body:not(.is-home)::before {
