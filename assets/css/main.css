@@ -53,7 +53,7 @@
   --radius: 8px;
   --radius-pill: 9999px;
   --maxw: 960px;
-  --grain-opacity: 0.27;
+  --grain-opacity: 0.31;
   --light-opacity: 1;
   --page-bg: var(--background);
 }
@@ -246,7 +246,7 @@ body::after {
   inset: 0;
   z-index: -1;
   pointer-events: none;
-  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='256' height='256'%3E%3Cfilter id='grain'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.72' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix type='matrix' values='0 0 0 0 .28 0 0 0 0 .28 0 0 0 0 .28 1.2 0 0 0 -.48'/%3E%3C/filter%3E%3Cpath d='M0 0h256v256H0z' filter='url(%23grain)'/%3E%3C/svg%3E");
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='256' height='256'%3E%3Cfilter id='grain'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.46' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix type='matrix' values='0 0 0 0 .28 0 0 0 0 .28 0 0 0 0 .28 2.15 0 0 0 -1.02'/%3E%3C/filter%3E%3Cpath d='M0 0h256v256H0z' filter='url(%23grain)'/%3E%3C/svg%3E");
   opacity: var(--grain-opacity);
   mix-blend-mode: multiply;
   mask-image: radial-gradient(ellipse 29rem 21rem at var(--grain-position), #000, #0003);
