@@ -13,6 +13,7 @@
         {%- for item in site.data.nav -%}
           {%- assign item_url = item.url | relative_url -%}
           {%- if item.url == "/" -%}
+            {%- assign item_url = item_url | append: '#about' -%}
             {%- assign is_active = false -%}
             {%- if page.url == "/" -%}{%- assign is_active = true -%}{%- endif -%}
           {%- else -%}
