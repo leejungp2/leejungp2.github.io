@@ -1078,7 +1078,7 @@ img { max-width: 100%; height: auto; }
   gap: 0.6rem;
   margin: 0 0 0.9rem;
   font-family: var(--font-serif);
-  font-size: clamp(1.45rem, 3vw, 1.85rem);
+  font-size: clamp(1.25rem, 2.1vw, 1.5rem);
   font-weight: 500;
   letter-spacing: -0.01em;
 }
@@ -1152,7 +1152,7 @@ img { max-width: 100%; height: auto; }
 .publication-list .soft-item h3 {
   margin: 0 0 0.55rem;
   font-family: var(--font-serif);
-  font-size: clamp(1.2rem, 2.2vw, 1.55rem);
+  font-size: clamp(1.0625rem, 1.7vw, 1.25rem);
   font-weight: 400;
   line-height: 1.22;
   letter-spacing: -0.012em;
@@ -1307,6 +1307,9 @@ img { max-width: 100%; height: auto; }
   line-height: 1.18;
   letter-spacing: -0.015em;
 }
+.publication-detail:not(.note-detail) .publication-detail-header h1 {
+  font-size: clamp(1.45rem, 3.1vw, 2rem);
+}
 .publication-detail-header .publication-authors {
   font-size: 1rem;
 }
@@ -1335,7 +1338,7 @@ img { max-width: 100%; height: auto; }
 .publication-section h2 {
   margin: 0 0 0.75rem;
   font-family: var(--font-serif);
-  font-size: 1.35rem;
+  font-size: 1.2rem;
   font-weight: 500;
 }
 .publication-section p {
@@ -1396,6 +1399,9 @@ img { max-width: 100%; height: auto; }
   font-family: var(--font-serif);
   font-size: 1.35rem;
   font-weight: 500;
+}
+.project-detail:not(.note-detail) .project-body h2 {
+  font-size: 1.2rem;
 }
 .project-body p,
 .project-body li {
@@ -1540,8 +1546,9 @@ img { max-width: 100%; height: auto; }
 .project-card-body {
   padding: 1.35rem 1.4rem 1.45rem;
 }
-.project-card-body h3 {
+.project-card-body :is(h2, h3) {
   margin: 0 0 0.45rem;
+  font-size: 1.08rem;
 }
 .project-card-body p {
   margin: 0;
