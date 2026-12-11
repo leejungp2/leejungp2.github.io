@@ -244,7 +244,7 @@ action_url: /assets/files/Jung_Lee_CV.pdf
       <dl class="cv-skills">
         <div><dt>Programming</dt><dd>Python, TypeScript, JavaScript, Swift, R, C</dd></div>
         <div><dt>ML &amp; NLP</dt><dd>PyTorch, Hugging Face, LangChain, LangGraph</dd></div>
-        <div><dt>Tools</dt><dd>Claude Code, Codex, Unity, Figma, Logic Pro, Final Cut Pro</dd></div>
+        <div><dt>Tools</dt><dd>Unity, Figma, Logic Pro, Final Cut Pro</dd></div>
         <div><dt>Languages</dt><dd>Korean (native), English (fluent), French (intermediate)</dd></div>
       </dl>
     </div>
