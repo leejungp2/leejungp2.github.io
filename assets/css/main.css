@@ -13,6 +13,7 @@
   --navy-2: #1f2937;
   --pink: #df93aa;
   --pink-strong: #b83268;
+  --pink-text: #c04176;
   --pink-deep: #bf3774;
   --blue: #6793df;
   --blue-deep: #215ac4;
@@ -59,6 +60,7 @@
 
 [data-theme="dark"] {
   --pink-strong: #ffa9cd;
+  --pink-text: var(--pink-strong);
   --pink-deep: #f78cbd;
   --blue-deep: #9fbcff;
   --background: #0f1320;
@@ -292,7 +294,7 @@ body::after {
 }
 
 a {
-  color: var(--pink-strong);
+  color: var(--pink-text);
   text-decoration: none;
 }
 a:hover {
@@ -651,7 +653,7 @@ img { max-width: 100%; height: auto; }
   border: 1px solid color-mix(in srgb, var(--pink-strong) 48%, var(--border));
   border-radius: var(--radius);
   background: color-mix(in srgb, var(--accent-soft) 72%, transparent);
-  color: var(--pink-strong);
+  color: var(--pink-text);
   font-size: 0.82rem;
   font-weight: 600;
   line-height: 1;
@@ -751,7 +753,7 @@ img { max-width: 100%; height: auto; }
   text-align: right;
 }
 .cv-accent {
-  color: var(--pink-strong);
+  color: var(--pink-text);
   font-weight: 600;
 }
 .page-cv .page-title-row {
@@ -840,7 +842,7 @@ img { max-width: 100%; height: auto; }
   line-height: 1.65;
 }
 .cv-authors strong {
-  color: var(--pink-strong);
+  color: var(--pink-text);
   font-weight: 600;
 }
 .cv-document .cv-note {
@@ -1040,7 +1042,7 @@ img { max-width: 100%; height: auto; }
   font-weight: 700;
 }
 .misc-note-cta:hover {
-  color: var(--pink-strong);
+  color: var(--pink-text);
   text-decoration: none;
 }
 .misc-note-visual {
@@ -1290,7 +1292,7 @@ img { max-width: 100%; height: auto; }
 .btn.publication-button.is-pdf:hover {
   border-color: var(--pink-strong);
   background: color-mix(in srgb, var(--pink-strong) 8%, var(--card));
-  color: var(--pink-strong);
+  color: var(--pink-text);
 }
 .publication-note {
   margin-top: -0.35rem;
@@ -1774,7 +1776,7 @@ img { max-width: 100%; height: auto; }
   text-underline-offset: 3px;
 }
 .about .bio .text-highlight-pink {
-  color: var(--pink-strong);
+  color: var(--pink-text);
   font-weight: 600;
 }
 
@@ -1904,7 +1906,7 @@ img { max-width: 100%; height: auto; }
   border-color: color-mix(in srgb, var(--blue) 54%, var(--border));
 }
 .btn-mail {
-  color: var(--pink-strong);
+  color: var(--pink-text);
   border-color: color-mix(in srgb, var(--pink-strong) 62%, transparent);
 }
 /* ---------------------------------------------------------------- blog ----- */
