@@ -486,15 +486,6 @@ img { max-width: 100%; height: auto; }
   color: var(--blue-deep);
   font-weight: 600;
 }
-.site-nav a.is-active::after {
-  content: "";
-  position: absolute;
-  left: 0.7rem;
-  right: 0.7rem;
-  bottom: 1px;
-  height: 1px;
-  background: currentColor;
-}
 
 .header-actions {
   justify-self: end;
@@ -583,13 +574,6 @@ img { max-width: 100%; height: auto; }
     padding: 0.55rem 0.75rem;
     font-size: 1rem;
     text-align: center;
-  }
-  .site-nav a.is-active::after {
-    left: 50%;
-    right: auto;
-    width: 2.5rem;
-    transform: translateX(-50%);
-    bottom: 0.25rem;
   }
   .theme-toggle,
   .menu-toggle {
@@ -1591,6 +1575,7 @@ img { max-width: 100%; height: auto; }
   font-size: 1.08rem;
 }
 .project-card-body p {
+  font-size: 0.94rem;
   margin: 0;
 }
 .project-media-grid {
