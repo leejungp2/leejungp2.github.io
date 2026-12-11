@@ -188,7 +188,6 @@ body.is-home {
   animation: film-light-in 850ms ease-out both;
 }
 .home-light {
-  --light-lift: min(11vh, 6rem);
   --pointer-weight: 1;
   position: absolute;
   left: var(--light-x);
@@ -204,18 +203,12 @@ body.is-home {
   --light-y: 25%;
   --light-size: clamp(15rem, 32vw, 29rem);
   --light-color: rgb(112 155 245 / 46%);
-  --light-travel: min(23vw, 15rem);
-  --light-duration: 9s;
-  --light-delay: -2s;
 }
 .home-light--peach {
   --light-x: 53%;
   --light-y: 37%;
   --light-size: clamp(17rem, 35vw, 32rem);
   --light-color: rgb(249 137 99 / 57%);
-  --light-travel: max(-24vw, -14rem);
-  --light-duration: 11s;
-  --light-delay: -5s;
   --pointer-weight: -0.65;
 }
 .home-light--rose {
@@ -223,9 +216,6 @@ body.is-home {
   --light-y: 48%;
   --light-size: clamp(13rem, 27vw, 24rem);
   --light-color: rgb(226 100 153 / 43%);
-  --light-travel: min(21vw, 13rem);
-  --light-duration: 8s;
-  --light-delay: -1s;
   --pointer-weight: 0.65;
 }
 
@@ -235,14 +225,7 @@ body.is-home {
       calc(-50% + var(--pointer-x, 0px) * var(--pointer-weight))
       calc(-50% + var(--pointer-y, 0px) * var(--pointer-weight));
     transition: translate 650ms ease-out;
-    animation: home-light-drift var(--light-duration) var(--light-delay) ease-in-out infinite;
   }
-}
-@keyframes home-light-drift {
-  0%, 100% { transform: translate(calc(var(--light-travel) * -0.72), 0); }
-  25% { transform: translate(0, calc(var(--light-lift) * -1)); }
-  50% { transform: translate(var(--light-travel), 0); }
-  75% { transform: translate(0, var(--light-lift)); }
 }
 
 body::after {
