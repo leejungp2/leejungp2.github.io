@@ -3,6 +3,7 @@ title: I Want to Eat Tteokbokki
 description: A mini game designed to create an indirect experience of depression.
 group: product
 order: 3
+listed: false
 role: Design Lead
 timeline: 2021
 tools: [Game design, Visual design]

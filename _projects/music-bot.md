@@ -3,6 +3,7 @@ title: Musicbot
 description: Empathetic chatbot comparing emotion-based and situation-based music recommendations.
 group: research
 order: 3
+listed: false
 role: Lead Researcher
 timeline: 2021
 team: Two-person research team

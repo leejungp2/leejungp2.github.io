@@ -9,10 +9,10 @@ group: 3 members, rotating presenters
 noindex: true
 sitemap: false
 links:
-  - label: Textbook (free PDF)
+  - label: Study Materials
     url: https://mml-book.github.io/
     icon: link
-  - label: Original notes (Korean)
+  - label: Notes (KOR)
     url: https://pinnate-emoji-c00.notion.site/mml-study
     icon: link
 ---

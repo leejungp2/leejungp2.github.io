@@ -13,12 +13,11 @@
       </svg>
     </a>
   {%- endif -%}
-  {%- assign email_address = site.data.socials.email | default: site.email -%}
-  {%- if email_address and email_address != "" -%}
-    <a class="btn btn-outline btn-mail" href="https://mail.google.com/mail/?view=cm&amp;fs=1&amp;to={{ email_address | uri_escape }}" target="_blank" rel="noopener" aria-label="Email Jung Lee">
+  {%- if site.data.socials.scholar and site.data.socials.scholar != "" -%}
+    <a class="btn btn-outline btn-scholar" href="{{ site.data.socials.scholar | escape }}" target="_blank" rel="noopener" aria-label="Google Scholar profile">
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-        <path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z" />
-        <path d="m22 6-10 7L2 6" />
+        <path d="m2 9 10-5 10 5-10 5-10-5z" />
+        <path d="M6 11v5c0 2 3 4 6 4s6-2 6-4v-5M22 9v7" />
       </svg>
     </a>
   {%- endif -%}

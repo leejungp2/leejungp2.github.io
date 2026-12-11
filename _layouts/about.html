@@ -2,24 +2,41 @@
 layout: default
 ---
 
-<section class="about">
-  <div class="about-copy">
-    <h1>{{ page.heading | default: site.title }}</h1>
+<article class="page-shell">
+  <header class="page-header">
+    <div class="page-title-row">
+      <h1>{{ page.heading | default: site.title }}</h1>
+    </div>
     {%- if page.subtitle -%}
-      <p class="about-subtitle">{{ page.subtitle | replace: ' Researcher at ', ' Researcher<span class="mobile-subtitle-break"></span> at ' }}</p>
+      <p>{{ page.subtitle | escape }}</p>
     {%- endif -%}
+  </header>
+
+  <section class="about">
+    <div class="about-media">
+      {%- if page.profile_image -%}
+        <figure class="profile-frame">
+          <img class="profile-pic" src="{{ page.profile_image | relative_url }}" alt="{{ page.heading | default: site.author | default: site.title | escape }}" />
+        </figure>
+      {%- endif -%}
+
+      <div class="about-contact">
+        {%- include social-buttons.html -%}
+        {%- assign email_address = site.data.socials.email | default: site.email -%}
+        {%- if email_address and email_address != "" -%}
+          <a class="about-email" href="https://mail.google.com/mail/?view=cm&amp;fs=1&amp;to={{ email_address | uri_escape }}" target="_blank" rel="noopener">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <rect x="2" y="4" width="20" height="16" rx="2" />
+              <path d="m2 6 10 7 10-7" />
+            </svg>
+            <span>{{ email_address | escape }}</span>
+          </a>
+        {%- endif -%}
+      </div>
+    </div>
 
     <div class="bio">
       {{ content }}
     </div>
-  </div>
-
-  {%- if page.profile_image -%}
-    <div class="about-media">
-      <figure class="profile-frame">
-        <img class="profile-pic" src="{{ page.profile_image | relative_url }}" alt="{{ site.author | default: site.title }}" />
-      </figure>
-      {%- include social-buttons.html -%}
-    </div>
-  {%- endif -%}
-</section>
+  </section>
+</article>

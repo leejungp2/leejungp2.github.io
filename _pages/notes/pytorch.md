@@ -9,10 +9,10 @@ group: 3 members, rotating host and presenters
 noindex: true
 sitemap: false
 links:
-  - label: Course materials
+  - label: Study Materials
     url: https://www.learnpytorch.io/
     icon: link
-  - label: Original notes (Korean)
+  - label: Notes (KOR)
     url: https://pinnate-emoji-c00.notion.site/Pytorch-Study-2e5a0c3183f580ae98dce649dfa4f7d5
     icon: link
 ---

@@ -5,7 +5,7 @@ layout: default
 <article class="app-surface publication-detail">
   <a class="publication-back" href="{{ '/publications/' | relative_url }}">← publications</a>
   <header class="publication-detail-header">
-    <h1>{{ publication.title | escape }}</h1>
+    <h1 class="publication-title">{{ publication.title | escape }}</h1>
     <p class="publication-authors">{% include publication-authors.html publication=publication %}</p>
     <p class="publication-venue"><em>{{ publication.venue | escape }}</em></p>
     {% assign joined_authors = publication.authors | join: ' ' %}

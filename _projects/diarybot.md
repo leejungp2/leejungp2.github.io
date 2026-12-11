@@ -2,12 +2,16 @@
 title: diaryBot
 description: ChatGPT-powered gratitude diary chatbot for positive emotion research.
 group: research
-order: 2
+order: 5
 role: Lead Researcher
 timeline: Oct – Dec 2023
 context: SNU Research Grant for the Social Sciences
 tools: [ChatGPT API, Instagram DM]
 thumbnail: /assets/img/projects/diarybot-thumbnail-en.webp
+links:
+  - label: Abstract
+    url: /assets/files/diarybot-abstract.pdf
+    icon: pdf
 ---
 
 ## Overview
@@ -28,7 +32,3 @@ The five-day study involved 85 participants and compared gratitude diary writing
 through diaryBot, a Google Form, and a control condition. diaryBot ran as an
 Instagram DM chatbot. Evaluation covered well-being (K-PERMA),
 gratitude propensity (K-GQ-6), and perceived stress (K-PSS).
-
-## Resources
-
-- [English abstract, page 1]({{ '/assets/files/diarybot_1.webp' | relative_url }}) · [page 2]({{ '/assets/files/diarybot_2.webp' | relative_url }})

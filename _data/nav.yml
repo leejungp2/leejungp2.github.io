@@ -6,9 +6,8 @@
   url: /cv/
 - name: publications
   url: /publications/
-# Temporarily hidden while projects are being reorganized; restore to show the tab.
-# - name: projects
-#   url: /projects/
+- name: projects
+  url: /projects/
 # Temporarily hidden; restore these entries to show the Blog tab.
 # - name: blog
 #   url: /blog/

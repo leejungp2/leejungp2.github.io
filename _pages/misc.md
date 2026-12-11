@@ -12,7 +12,7 @@ description: Learning notes and creative work beyond the lab.
       <ul class="misc-note-list">
         <li><a href="{{ '/notes/pytorch/' | relative_url }}">PyTorch Study <span>2026</span></a></li>
         <li><a href="{{ '/notes/mml/' | relative_url }}">Mathematics for Machine Learning <span>2025</span></a></li>
-        <li><a href="https://github.com/leejungp2/langchain-dart-prj" target="_blank" rel="noopener">LangChain &amp; LangGraph Study <span>2025</span></a></li>
+        <li><a href="{{ '/notes/langchain/' | relative_url }}">LangChain &amp; LangGraph Study <span>2025</span></a></li>
       </ul>
     </div>
     <svg class="misc-note-visual misc-study-visual" viewBox="0 0 260 90" fill="none" aria-hidden="true">
