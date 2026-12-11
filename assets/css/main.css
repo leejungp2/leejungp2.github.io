@@ -21,9 +21,6 @@
   --violet: #8e8ee8;
   --periwinkle: #a9b9ee;
   --peach: #f4b08b;
-  --film-peach: #ee8a66;
-  --film-rose: #d45d95;
-  --film-blue: #658dea;
 
   --font-serif: "Fraunces", Georgia, "Times New Roman", serif;
 
@@ -169,11 +166,11 @@ body:not(.is-home)::before {
   pointer-events: none;
   opacity: var(--light-opacity);
   background:
-    radial-gradient(ellipse 14rem 9rem at calc(var(--wash-x) + min(8vw, 6rem)) calc(var(--wash-y) - 4rem), color-mix(in srgb, var(--film-blue) 28%, transparent), transparent),
-    radial-gradient(ellipse 16rem 10rem at var(--wash-x) var(--wash-y), color-mix(in srgb, var(--film-peach) 30%, transparent), transparent),
-    radial-gradient(ellipse 12rem 8rem at calc(var(--wash-x) - min(7vw, 5rem)) calc(var(--wash-y) + 3rem), color-mix(in srgb, var(--film-rose) 22%, transparent), transparent),
-    radial-gradient(ellipse clamp(7rem, 14vw, 13rem) 8rem at var(--lower-blue-x) 82%, color-mix(in srgb, var(--film-blue) 24%, transparent), transparent),
-    radial-gradient(ellipse clamp(7rem, 12vw, 11rem) 7rem at var(--lower-peach-x) 93%, color-mix(in srgb, var(--film-peach) 26%, transparent), transparent);
+    radial-gradient(ellipse 14rem 9rem at calc(var(--wash-x) + min(8vw, 6rem)) calc(var(--wash-y) - 4rem), rgb(111 155 241 / 28%), transparent),
+    radial-gradient(ellipse 16rem 10rem at var(--wash-x) var(--wash-y), rgb(251 153 118 / 30%), transparent),
+    radial-gradient(ellipse 12rem 8rem at calc(var(--wash-x) - min(7vw, 5rem)) calc(var(--wash-y) + 3rem), rgb(225 123 163 / 22%), transparent),
+    radial-gradient(ellipse clamp(7rem, 14vw, 13rem) 8rem at var(--lower-blue-x) 82%, rgb(111 155 241 / 16%), transparent),
+    radial-gradient(ellipse clamp(7rem, 12vw, 11rem) 7rem at var(--lower-peach-x) 93%, rgb(251 153 118 / 17%), transparent);
   filter: blur(24px);
   animation: film-light-in 850ms ease-out both;
 }
@@ -189,10 +186,12 @@ body.is-home {
   z-index: -2;
   overflow: hidden;
   pointer-events: none;
-  opacity: var(--light-opacity);
+  opacity: calc(var(--light-opacity) * 0.8);
   animation: film-light-in 850ms ease-out both;
 }
 .home-light {
+  --light-lift: min(11vh, 6rem);
+  --pointer-weight: 1;
   position: absolute;
   left: var(--light-x);
   top: var(--light-y);
@@ -206,57 +205,68 @@ body.is-home {
   --light-x: 65%;
   --light-y: 25%;
   --light-size: clamp(15rem, 32vw, 29rem);
-  --light-color: color-mix(in srgb, var(--film-blue) 46%, transparent);
-  --light-travel: min(12vw, 8rem);
-  --light-duration: 24s;
-  --light-delay: -3s;
+  --light-color: rgb(112 155 245 / 46%);
+  --light-travel: min(23vw, 15rem);
+  --light-duration: 9s;
+  --light-delay: -2s;
 }
 .home-light--peach {
   --light-x: 53%;
   --light-y: 37%;
   --light-size: clamp(17rem, 35vw, 32rem);
-  --light-color: color-mix(in srgb, var(--film-peach) 57%, transparent);
-  --light-travel: max(-11vw, -7rem);
-  --light-duration: 29s;
-  --light-delay: -12s;
+  --light-color: rgb(249 137 99 / 57%);
+  --light-travel: max(-24vw, -14rem);
+  --light-duration: 11s;
+  --light-delay: -5s;
+  --pointer-weight: -0.65;
 }
 .home-light--rose {
   --light-x: 41%;
   --light-y: 48%;
   --light-size: clamp(13rem, 27vw, 24rem);
-  --light-color: color-mix(in srgb, var(--film-rose) 43%, transparent);
-  --light-travel: min(9vw, 6rem);
-  --light-duration: 26s;
-  --light-delay: -19s;
+  --light-color: rgb(226 100 153 / 43%);
+  --light-travel: min(21vw, 13rem);
+  --light-duration: 8s;
+  --light-delay: -1s;
+  --pointer-weight: 0.65;
 }
 .home-light--lower-blue {
   --light-x: var(--lower-blue-x);
   --light-y: 82%;
   --light-size: clamp(12rem, 23vw, 21rem);
-  --light-color: color-mix(in srgb, var(--film-blue) 29%, transparent);
-  --light-travel: max(-9vw, -6rem);
-  --light-duration: 31s;
-  --light-delay: -8s;
+  --light-color: rgb(112 155 245 / 20%);
+  --light-travel: max(-17vw, -10rem);
+  --light-lift: min(7vh, 3.5rem);
+  --light-duration: 10s;
+  --light-delay: -7s;
+  --pointer-weight: -0.45;
 }
 .home-light--lower-peach {
   --light-x: var(--lower-peach-x);
   --light-y: 88%;
   --light-size: clamp(11rem, 20vw, 18rem);
-  --light-color: color-mix(in srgb, var(--film-peach) 34%, transparent);
-  --light-travel: min(8vw, 6rem);
-  --light-duration: 27s;
-  --light-delay: -17s;
+  --light-color: rgb(249 137 99 / 22%);
+  --light-travel: min(16vw, 9rem);
+  --light-lift: min(7vh, 3.5rem);
+  --light-duration: 12s;
+  --light-delay: -9s;
+  --pointer-weight: 0.5;
 }
 
 @media (prefers-reduced-motion: no-preference) {
   .home-light {
+    translate:
+      calc(-50% + var(--pointer-x, 0px) * var(--pointer-weight))
+      calc(-50% + var(--pointer-y, 0px) * var(--pointer-weight));
+    transition: translate 650ms ease-out;
     animation: home-light-drift var(--light-duration) var(--light-delay) ease-in-out infinite;
   }
 }
 @keyframes home-light-drift {
-  0%, 100% { transform: translate(0, 0); }
-  30% { transform: translate(var(--light-travel), -2.75rem) scale(1.06); }
-  65% { transform: translate(calc(var(--light-travel) * -0.7), 3.25rem) scale(0.92); }
+  0%, 100% { transform: translate(calc(var(--light-travel) * -0.72), 0); }
+  25% { transform: translate(0, calc(var(--light-lift) * -1)); }
+  50% { transform: translate(var(--light-travel), 0); }
+  75% { transform: translate(0, var(--light-lift)); }
 }
 
 body::after {
@@ -1759,7 +1769,10 @@ img { max-width: 100%; height: auto; }
   text-wrap: pretty;
 }
 .about .bio li + li { margin-top: 0.65em; }
-.about .bio a { text-underline-offset: 3px; }
+.about .bio a {
+  color: var(--muted-foreground);
+  text-underline-offset: 3px;
+}
 .about .bio .text-highlight-pink {
   color: var(--pink-strong);
   font-weight: 600;
