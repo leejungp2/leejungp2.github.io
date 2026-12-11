@@ -131,8 +131,6 @@ body > * {
 body {
   --wash-x: 68%;
   --wash-y: 12rem;
-  --lower-blue-x: calc(13% + var(--wash-x) / 5);
-  --lower-peach-x: calc(89% - var(--wash-x) / 5);
 }
 body.page-cv {
   --wash-x: 43%;
@@ -170,9 +168,7 @@ body:not(.is-home)::before {
   background:
     radial-gradient(ellipse 14rem 9rem at calc(var(--wash-x) + min(8vw, 6rem)) calc(var(--wash-y) - 4rem), rgb(111 155 241 / 28%), transparent),
     radial-gradient(ellipse 16rem 10rem at var(--wash-x) var(--wash-y), rgb(251 153 118 / 30%), transparent),
-    radial-gradient(ellipse 12rem 8rem at calc(var(--wash-x) - min(7vw, 5rem)) calc(var(--wash-y) + 3rem), rgb(225 123 163 / 22%), transparent),
-    radial-gradient(ellipse clamp(7rem, 14vw, 13rem) 8rem at var(--lower-blue-x) 82%, rgb(111 155 241 / 16%), transparent),
-    radial-gradient(ellipse clamp(7rem, 12vw, 11rem) 7rem at var(--lower-peach-x) 93%, rgb(251 153 118 / 17%), transparent);
+    radial-gradient(ellipse 12rem 8rem at calc(var(--wash-x) - min(7vw, 5rem)) calc(var(--wash-y) + 3rem), rgb(225 123 163 / 22%), transparent);
   filter: blur(24px);
   animation: film-light-in 850ms ease-out both;
 }
@@ -232,28 +228,6 @@ body.is-home {
   --light-delay: -1s;
   --pointer-weight: 0.65;
 }
-.home-light--lower-blue {
-  --light-x: var(--lower-blue-x);
-  --light-y: 82%;
-  --light-size: clamp(12rem, 23vw, 21rem);
-  --light-color: rgb(112 155 245 / 20%);
-  --light-travel: max(-17vw, -10rem);
-  --light-lift: min(7vh, 3.5rem);
-  --light-duration: 10s;
-  --light-delay: -7s;
-  --pointer-weight: -0.45;
-}
-.home-light--lower-peach {
-  --light-x: var(--lower-peach-x);
-  --light-y: 88%;
-  --light-size: clamp(11rem, 20vw, 18rem);
-  --light-color: rgb(249 137 99 / 22%);
-  --light-travel: min(16vw, 9rem);
-  --light-lift: min(7vh, 3.5rem);
-  --light-duration: 12s;
-  --light-delay: -9s;
-  --pointer-weight: 0.5;
-}
 
 @media (prefers-reduced-motion: no-preference) {
   .home-light {
@@ -280,10 +254,7 @@ body::after {
   background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='256' height='256'%3E%3Cfilter id='grain'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.72' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix type='matrix' values='0 0 0 0 .28 0 0 0 0 .28 0 0 0 0 .28 1.2 0 0 0 -.48'/%3E%3C/filter%3E%3Cpath d='M0 0h256v256H0z' filter='url(%23grain)'/%3E%3C/svg%3E");
   opacity: var(--grain-opacity);
   mix-blend-mode: multiply;
-  mask-image:
-    radial-gradient(ellipse 29rem 21rem at var(--wash-x) var(--wash-y), #000, #0003),
-    radial-gradient(ellipse 15rem 11rem at var(--lower-blue-x) 82%, #0009, transparent),
-    radial-gradient(ellipse 13rem 10rem at var(--lower-peach-x) 93%, #0009, transparent);
+  mask-image: radial-gradient(ellipse 29rem 21rem at var(--wash-x) var(--wash-y), #000, #0003);
 }
 [data-theme="dark"] body::after {
   mix-blend-mode: screen;
