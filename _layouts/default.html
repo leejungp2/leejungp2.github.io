@@ -2,30 +2,15 @@
 <html lang="{{ site.lang | default: 'en' }}"{% if page.url == '/' %} class="is-home"{% endif %}>
   <head>
     {%- include head.html -%}
-    {%- if page.url == '/' -%}
-      <script>
-        try {
-          if (!window.location.hash && !window.sessionStorage.getItem("home-intro-seen")) {
-            document.documentElement.classList.add("home-intro-active");
-          }
-        } catch (error) {}
-      </script>
-    {%- endif -%}
     <title>{% if page.title and page.url != '/' %}{{ page.title }} · {{ site.title }}{% else %}{{ site.title }}{% endif %}</title>
   </head>
   <body class="{% if page.url == '/' %}is-home {% endif %}page-{{ page.body_class | default: page.title | default: page.layout | slugify }}">
     {%- include header.html -%}
     {%- if page.url == '/' -%}
-      <div class="home-intro">
-        <div class="home-bubbles" aria-hidden="true">
-          {%- assign bubble_positions = "8,39 19,23 31,42 48,21 67,30 84,57 13,71 55,70 75,79 47,52 22,57 39,65 56,34 91,31 24,84 76,18 36,16 63,57 6,54 86,76" | split: " " -%}
-          {%- for position in bubble_positions -%}
-            {%- assign coords = position | split: "," -%}
-            {%- assign variant = forloop.index0 | modulo: 10 | plus: 1 -%}
-            <span class="home-bubble bubble-{{ variant }}" style="--bubble-x: {{ coords[0] }}%; --bubble-y: {{ coords[1] }}%; --bubble-delay: {{ forloop.index0 | times: 65 }}ms;"></span>
-          {%- endfor -%}
-        </div>
-        <a class="home-continue" href="#about">About <span aria-hidden="true">→</span></a>
+      <div class="home-lights" aria-hidden="true">
+        <span class="home-light home-light--blue"></span>
+        <span class="home-light home-light--peach"></span>
+        <span class="home-light home-light--rose"></span>
       </div>
     {%- endif -%}
 
@@ -39,9 +24,6 @@
 
     <script src="{{ '/assets/js/theme.js' | relative_url }}"></script>
     <script src="{{ '/assets/js/image-lightbox.js' | relative_url }}" defer></script>
-    {%- if page.url == '/' -%}
-    <script src="{{ '/assets/js/home-bubbles.js' | relative_url }}" defer></script>
-    {%- endif -%}
     {%- if jekyll.environment == 'production' -%}
     <script src="{{ '/assets/js/visitor-counter.js' | relative_url }}"></script>
     {%- endif -%}
