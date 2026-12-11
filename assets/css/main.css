@@ -54,6 +54,7 @@
   --radius: 8px;
   --radius-pill: 9999px;
   --maxw: 960px;
+  --grain-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='256' height='256'%3E%3Cfilter id='grain'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.49' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix type='matrix' values='0 0 0 0 .28 0 0 0 0 .28 0 0 0 0 .28 2.15 0 0 0 -1.02'/%3E%3C/filter%3E%3Cpath d='M0 0h256v256H0z' filter='url(%23grain)'/%3E%3C/svg%3E");
   --grain-opacity: 0.31;
   --light-opacity: 1;
   --page-bg: var(--background);
@@ -274,12 +275,13 @@ body::after {
   inset: 0;
   z-index: -1;
   pointer-events: none;
-  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='256' height='256'%3E%3Cfilter id='grain'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.46' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix type='matrix' values='0 0 0 0 .28 0 0 0 0 .28 0 0 0 0 .28 2.15 0 0 0 -1.02'/%3E%3C/filter%3E%3Cpath d='M0 0h256v256H0z' filter='url(%23grain)'/%3E%3C/svg%3E");
+  background-image: var(--grain-image);
   opacity: var(--grain-opacity);
   mix-blend-mode: multiply;
   mask-image: radial-gradient(ellipse 29rem 21rem at var(--grain-position), #000, #0003);
 }
-[data-theme="dark"] body::after {
+[data-theme="dark"] body::after,
+[data-theme="dark"] .misc-note::after {
   mix-blend-mode: screen;
 }
 
@@ -935,6 +937,7 @@ img { max-width: 100%; height: auto; }
 }
 .misc-note {
   position: relative;
+  isolation: isolate;
   display: flex;
   min-height: 355px;
   flex-direction: column;
@@ -947,16 +950,26 @@ img { max-width: 100%; height: auto; }
   padding: clamp(1.35rem, 3vw, 2rem);
   transition: border-color 0.25s ease, box-shadow 0.25s ease, transform 0.25s ease;
 }
-.misc-note::before {
+.misc-note::before,
+.misc-note::after {
   position: absolute;
   right: -20%;
   bottom: -35%;
+  z-index: -1;
   width: 75%;
   aspect-ratio: 1;
   border-radius: 50%;
-  background: radial-gradient(circle, color-mix(in srgb, var(--periwinkle) 28%, transparent), transparent 68%);
   content: "";
   pointer-events: none;
+}
+.misc-note::before {
+  background: radial-gradient(circle, color-mix(in srgb, var(--periwinkle) 28%, transparent), transparent 68%);
+}
+.misc-note::after {
+  background-image: var(--grain-image);
+  mask-image: radial-gradient(circle, #000 10%, transparent 68%);
+  opacity: calc(var(--grain-opacity) * 0.67);
+  mix-blend-mode: multiply;
 }
 .misc-note-hobbies::before {
   background: radial-gradient(circle, color-mix(in srgb, var(--pink-strong) 24%, transparent), transparent 68%);
