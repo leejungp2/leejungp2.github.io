@@ -1913,10 +1913,6 @@ img { max-width: 100%; height: auto; }
 }
 .btn-outline:hover { background: var(--muted); text-decoration: none; }
 .btn-outline:active { opacity: 0.8; }
-.btn-linkedin {
-  color: var(--blue-deep);
-  border-color: color-mix(in srgb, var(--blue) 54%, var(--border));
-}
 .btn-mail {
   color: var(--pink-text);
   border-color: color-mix(in srgb, var(--pink-strong) 62%, transparent);
