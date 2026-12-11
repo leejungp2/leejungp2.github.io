@@ -127,35 +127,48 @@ body > * {
   z-index: 1;
 }
 
-/* Anchor each page’s color wash to the viewport. */
+/* Position each light independently so the color arrangement varies by page. */
 body {
-  --wash-x: 68%;
-  --wash-y: 12rem;
+  --blue-wash: 80% 16%;
+  --peach-wash: 29% 34%;
+  --rose-wash: 68% 49%;
+  --grain-position: var(--peach-wash);
 }
 body.page-cv {
-  --wash-x: 43%;
-  --wash-y: 10rem;
+  --blue-wash: 19% 45%;
+  --peach-wash: 74% 19%;
+  --rose-wash: 42% 15%;
 }
 body.page-projects {
-  --wash-x: 75%;
-  --wash-y: 13rem;
+  --blue-wash: 45% 17%;
+  --peach-wash: 84% 39%;
+  --rose-wash: 17% 45%;
 }
 body.page-misc {
-  --wash-x: 58%;
-  --wash-y: 11rem;
+  --blue-wash: 80% 32%;
+  --peach-wash: 51% 49%;
+  --rose-wash: 23% 18%;
 }
 body.page-blog,
 body.page-archives {
-  --wash-x: 49%;
-  --wash-y: 13rem;
+  --blue-wash: 47% 46%;
+  --peach-wash: 24% 17%;
+  --rose-wash: 85% 23%;
 }
 body:has(.publication-detail) {
-  --wash-x: 77%;
-  --wash-y: 9rem;
+  --blue-wash: 89% 42%;
+  --peach-wash: 39% 16%;
+  --rose-wash: 15% 34%;
 }
 body:has(.project-detail) {
-  --wash-x: 63%;
-  --wash-y: 10rem;
+  --blue-wash: 23% 18%;
+  --peach-wash: 55% 42%;
+  --rose-wash: 84% 20%;
+}
+body:has(.note-detail) {
+  --blue-wash: 17% 41%;
+  --peach-wash: 87% 24%;
+  --rose-wash: 61% 16%;
 }
 
 body:not(.is-home)::before {
@@ -166,16 +179,15 @@ body:not(.is-home)::before {
   pointer-events: none;
   opacity: var(--light-opacity);
   background:
-    radial-gradient(ellipse 14rem 9rem at calc(var(--wash-x) + min(8vw, 6rem)) calc(var(--wash-y) - 4rem), rgb(111 155 241 / 28%), transparent),
-    radial-gradient(ellipse 16rem 10rem at var(--wash-x) var(--wash-y), rgb(251 153 118 / 30%), transparent),
-    radial-gradient(ellipse 12rem 8rem at calc(var(--wash-x) - min(7vw, 5rem)) calc(var(--wash-y) + 3rem), rgb(225 123 163 / 22%), transparent);
+    radial-gradient(ellipse clamp(9rem, 22vw, 14rem) 9rem at var(--blue-wash), rgb(111 155 241 / 28%), transparent),
+    radial-gradient(ellipse clamp(10rem, 24vw, 16rem) 10rem at var(--peach-wash), rgb(251 153 118 / 30%), transparent),
+    radial-gradient(ellipse clamp(8rem, 20vw, 12rem) 8rem at var(--rose-wash), rgb(225 123 163 / 22%), transparent);
   filter: blur(24px);
   animation: film-light-in 850ms ease-out both;
 }
 
 body.is-home {
-  --wash-x: 54%;
-  --wash-y: min(38svh, 18rem);
+  --grain-position: 54% min(38svh, 18rem);
 }
 
 .home-lights {
@@ -237,7 +249,7 @@ body::after {
   background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='256' height='256'%3E%3Cfilter id='grain'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.72' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix type='matrix' values='0 0 0 0 .28 0 0 0 0 .28 0 0 0 0 .28 1.2 0 0 0 -.48'/%3E%3C/filter%3E%3Cpath d='M0 0h256v256H0z' filter='url(%23grain)'/%3E%3C/svg%3E");
   opacity: var(--grain-opacity);
   mix-blend-mode: multiply;
-  mask-image: radial-gradient(ellipse 29rem 21rem at var(--wash-x) var(--wash-y), #000, #0003);
+  mask-image: radial-gradient(ellipse 29rem 21rem at var(--grain-position), #000, #0003);
 }
 [data-theme="dark"] body::after {
   mix-blend-mode: screen;
