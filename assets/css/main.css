@@ -1915,9 +1915,9 @@ img { max-width: 100%; height: auto; }
 .btn-outline:active { opacity: 0.8; }
 .btn-linkedin { color: #1b54a7; }
 .btn-github { color: var(--muted-foreground); }
-.btn-scholar { color: #5b7ba8; }
+.btn-scholar { color: #698eb4; }
 [data-theme="dark"] .btn-linkedin { color: #7eacf4; }
-[data-theme="dark"] .btn-scholar { color: #a1b6d7; }
+[data-theme="dark"] .btn-scholar { color: #acc4dd; }
 .btn-mail {
   color: var(--pink-text);
   border-color: color-mix(in srgb, var(--pink-strong) 62%, transparent);
