@@ -1564,6 +1564,21 @@ img { max-width: 100%; height: auto; }
 .project-card--final-langchain-project .project-card-thumbnail {
   background: #fff;
 }
+.project-card:has(a[href$="/projects/moagent/"], a[href$="/projects/styleprint/"]) .project-card-thumbnail picture {
+  position: relative;
+  display: block;
+  aspect-ratio: 16 / 10;
+}
+.project-card:has(a[href$="/projects/moagent/"], a[href$="/projects/styleprint/"]) .project-card-thumb {
+  position: absolute;
+  top: 0;
+  left: 50%;
+  width: auto;
+  height: 100%;
+  max-width: none;
+  aspect-ratio: auto;
+  translate: -50% 0;
+}
 .project-card-body {
   padding: 1.35rem 1.4rem 1.45rem;
 }
