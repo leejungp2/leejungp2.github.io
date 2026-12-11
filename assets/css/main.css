@@ -1913,10 +1913,10 @@ img { max-width: 100%; height: auto; }
 }
 .btn-outline:hover { background: var(--muted); text-decoration: none; }
 .btn-outline:active { opacity: 0.8; }
-.btn-linkedin { color: #2055a2; }
+.btn-linkedin { color: #1b54a7; }
 .btn-github { color: var(--muted-foreground); }
 .btn-scholar { color: #5b7ba8; }
-[data-theme="dark"] .btn-linkedin { color: #82adf0; }
+[data-theme="dark"] .btn-linkedin { color: #7eacf4; }
 [data-theme="dark"] .btn-scholar { color: #a1b6d7; }
 .btn-mail {
   color: var(--pink-text);
