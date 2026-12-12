@@ -16,7 +16,13 @@ layout: default
     <div class="about-media">
       {%- if page.profile_image -%}
         <figure class="profile-frame">
-          <img class="profile-pic" src="{{ page.profile_image | relative_url }}" alt="{{ page.heading | default: site.author | default: site.title | escape }}" />
+          <img class="profile-pic"
+            src="{{ page.profile_image | relative_url }}"
+            {% if page.profile_image_2x and page.profile_image_3x -%}
+            srcset="{{ page.profile_image_2x | relative_url }} 2x, {{ page.profile_image_3x | relative_url }} 3x"
+            {% endif -%}
+            alt="{{ page.heading | default: site.author | default: site.title | escape }}"
+            fetchpriority="high" />
         </figure>
       {%- endif -%}
 

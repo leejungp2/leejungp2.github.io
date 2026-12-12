@@ -17,6 +17,7 @@
   venue_short: UIST 2026
   type: Full Paper
   image: /assets/img/publications/casesense.webp
+  thumbnail: /assets/img/publications/casesense-thumb.webp
   image_alt: CaseSense interface mapping legal cases along multiple visual axes
   links:
     - label: Paper
@@ -59,6 +60,7 @@
   award: Oral Presentation
   award_detail: top 9.3%
   image: /assets/img/publications/coovercooked.webp
+  thumbnail: /assets/img/publications/coovercooked-thumb.webp
   image_alt: Co-Overcooked human-AI team cooking task
   links:
     - label: Paper
@@ -97,6 +99,7 @@
   venue_short: CHI 2026
   type: Extended Abstract
   image: /assets/img/publications/what_can_i_control.webp
+  thumbnail: /assets/img/publications/what_can_i_control-thumb.webp
   image_alt: Attribution reframing chatbot conversation flow
   links:
     - label: Paper
@@ -137,6 +140,7 @@
   venue_short: CHI 2026
   type: Extended Abstract
   image: /assets/img/publications/just_listening.webp
+  thumbnail: /assets/img/publications/just_listening-thumb.webp
   image_alt: Validating and scaffolding AI companion conditions across relationship stages
   links:
     - label: Paper
@@ -178,6 +182,7 @@
   venue_short: UIST 2025
   type: Full Paper
   image: /assets/img/publications/legisflow.webp
+  thumbnail: /assets/img/publications/legisflow-thumb.webp
   image_alt: LegisFlow interface with statute amendment timeline
   links:
     - label: Paper
@@ -216,6 +221,7 @@
   venue_short: HCI Korea 2026
   type: Conference Paper
   image: /assets/img/publications/hcik_attribution.webp
+  thumbnail: /assets/img/publications/hcik_attribution-thumb.webp
   image_alt: Multi-agent attribution retraining chatbot design
   links:
     - label: Paper
