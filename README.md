@@ -69,13 +69,14 @@ token. One request records a visit and returns both counts; every page
 shares the same counter using `url` from `_config.yml`.
 
 `Today` resets at midnight in `Asia/Seoul`; `Total` accumulates from when this
-counter was added. Each browser records at most one visit per Korean calendar
-day using `localStorage`. Navigation, reloads, and new tabs reuse that day's
-saved counts; the display may therefore lag visits from other browsers. Web
-Locks serialize requests from simultaneous tabs in supported browsers. Clearing
-site data, private browsing, or using another browser/device can count another
-visit, so these are approximate daily browser visits, not unique people. Totals
-recorded before this change still include page views.
+counter was added. `localStorage` records whether the browser has already
+counted a visit for the Korean calendar day. On later page loads, the visible
+counter refreshes `Today` and `Total` through HitsCounter's read-only history
+API and keeps the last saved values if the refresh fails. Web Locks serialize
+requests from simultaneous tabs in supported browsers. A lost response can
+cause a retry to count twice. Clearing site data, private browsing, or using
+another browser or device can also count another visit. These are approximate
+daily browser visits. Totals recorded before daily counting include page views.
 
 The shared counts are stored by HitsCounter, so its availability and data
 retention govern the totals. Local previews do not send count requests. The

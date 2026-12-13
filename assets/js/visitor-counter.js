@@ -11,6 +11,9 @@
   endpoint.searchParams.set("tz", "Asia/Seoul");
   endpoint.searchParams.set("output", "json");
 
+  var historyEndpoint = new URL("https://hitscounter.dev/api/history");
+  historyEndpoint.searchParams.set("url", siteUrl);
+
   var storageKey = "visitor-counter:" + siteUrl;
 
   function render(data) {
@@ -20,18 +23,33 @@
 
   async function countVisit() {
     counter.hidden = localStorage.getItem("visitor-counter-visible") !== "true";
-    var day = new Intl.DateTimeFormat("en-CA", {
+    var now = new Date();
+    var dateFormat = new Intl.DateTimeFormat("en-CA", {
       timeZone: "Asia/Seoul", year: "numeric", month: "2-digit", day: "2-digit"
-    }).format(new Date());
+    });
+    var day = dateFormat.format(now);
     var saved = JSON.parse(localStorage.getItem(storageKey));
-    if (saved && saved.day === day) {
+    var countedToday = saved && saved.day === day;
+    if (countedToday) {
       render(saved);
-      return;
+      if (counter.hidden) return;
     }
 
-    var response = await fetch(endpoint, { cache: "no-store", referrerPolicy: "no-referrer" });
+    var response = await fetch(countedToday ? historyEndpoint : endpoint, {
+      cache: "no-store", referrerPolicy: "no-referrer"
+    });
     if (!response.ok) throw new Error("Could not load visit counts");
     var data = await response.json();
+    if (countedToday) {
+      // The history API's today_hits uses the server's date.
+      var date = Object.fromEntries(dateFormat.formatToParts(now).map(function (part) {
+        return [part.type, part.value];
+      }));
+      var dateKey = date.year + "-" + date.month + "-" + date.day;
+      data.today_hits = data.history.reduce(function (hits, row) {
+        return row.hit_date === dateKey ? hits + row.hit_count : hits;
+      }, 0);
+    }
     if (
       !Number.isSafeInteger(data.today_hits) || data.today_hits < 0 ||
       !Number.isSafeInteger(data.total_hits) || data.total_hits < 0
