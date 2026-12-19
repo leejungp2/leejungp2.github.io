@@ -1255,7 +1255,11 @@ img { max-width: 100%; height: auto; }
   width: 15px;
   height: 15px;
 }
-.btn.publication-button:hover {
+.btn.publication-button:disabled {
+  cursor: not-allowed;
+  opacity: 0.55;
+}
+.btn.publication-button:hover:not(:disabled) {
   border-color: var(--blue);
   color: var(--blue-deep);
 }

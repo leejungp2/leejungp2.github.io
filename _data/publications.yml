@@ -9,6 +9,20 @@
 # links:    buttons, in order (Paper, then PDF). A label of `PDF` gets the document icon.
 # bibtex:   TODO(Jung) verify each entry.
 
+- slug: patchwork
+  group: international
+  title: "Patchwork: Supporting Human-AI Collaboration in Generative Knowledge Work through an Interactive Canvas"
+  authors: [Jung Lee*, Junghwan Kim*, Junyoung Jeon, Bongwon Suh]
+  venue: "To appear in the Proceedings of the 2027 CHI Conference on Human Factors in Computing Systems (CHI '27)"
+  venue_short: CHI 2027
+  image: /assets/img/publications/patchwork.webp
+  thumbnail: /assets/img/publications/patchwork-thumb.webp
+  image_alt: Four document synthesis tasks shown side by side in chat and on the Patchwork canvas
+  links:
+    - label: PDF
+    - label: Video
+      icon: video
+
 - slug: casesense
   group: international
   title: "CaseSense: Mapping the Legal Case Landscape with Multi-Dimensional Visual Exploration"

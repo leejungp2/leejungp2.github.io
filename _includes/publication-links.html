@@ -8,7 +8,11 @@
   {%- for link in item.links %}
   {%- assign icon = link.icon | default: 'link' -%}
   {%- if link.label == 'PDF' and link.icon == nil -%}{%- assign icon = 'pdf' -%}{%- endif %}
+  {% if link.url %}
   <a class="btn btn-outline publication-button{% if icon == 'pdf' %} is-pdf{% endif %}" href="{{ link.url | escape }}"{% if link.url contains '://' %} target="_blank" rel="noopener"{% endif %}>
+  {% else %}
+  <button type="button" class="btn btn-outline publication-button" disabled>
+  {% endif %}
     <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
       {%- case icon -%}
       {%- when 'pdf' -%}
@@ -24,7 +28,7 @@
       {%- endcase -%}
     </svg>
     {{ link.label | escape }}
-  </a>
+  {% if link.url %}</a>{% else %}</button>{% endif %}
   {%- endfor %}
   {% include publication-award.html item=item %}
 </div>

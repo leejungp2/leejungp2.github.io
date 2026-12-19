@@ -35,11 +35,6 @@ action_url: /assets/files/Jung_Lee_CV.pdf
         <h3>InterAICion: Multi-turn Simulation Framework for Relational Harm in AI Companions</h3>
         <p class="cv-authors">Minchae Kim*, <strong>Jung Lee*</strong>, Minjeong Shin, Kyusik Kim, and Bongwon Suh.</p>
       </article>
-      <article class="cv-entry">
-        <span class="cv-status">Under review</span>
-        <h3>Patchwork: Making Document Synthesis Visible and Reusable in Generative Knowledge Work</h3>
-        <p class="cv-authors"><strong>Jung Lee*</strong>, Junghwan Kim*, Junyoung Jeon, and Bongwon Suh.</p>
-      </article>
     </div>
   </section>
 
@@ -48,6 +43,11 @@ action_url: /assets/files/Jung_Lee_CV.pdf
     <div class="cv-section-content">
       <h3 class="cv-publication-group">International Conferences</h3>
       <ol class="cv-publications">
+        <li>
+          <h4>Patchwork: Supporting Human-AI Collaboration in Generative Knowledge Work through an Interactive Canvas</h4>
+          <p class="cv-authors"><strong>Jung Lee*</strong>, Junghwan Kim*, Junyoung Jeon, and Bongwon Suh.</p>
+          <p class="cv-meta"><em>To appear in the Proceedings of the 2027 CHI Conference on Human Factors in Computing Systems (CHI '27).</em></p>
+        </li>
         <li>
           <h4><a href="https://dl.acm.org/doi/10.1145/3830398.3830479">CaseSense: Mapping the Legal Case Landscape with Multi-Dimensional Visual Exploration</a></h4>
           <p class="cv-authors">Junghwan Kim, Hyeonseok Jeon, <strong>Jung Lee</strong>, Dongseok Heo, and Bongwon Suh.</p>
