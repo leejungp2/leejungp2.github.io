@@ -13,12 +13,7 @@ layout: default
     {% include publication-links.html publication=publication %}
   </header>
 
-  {% assign inline_video = publication.links | where: 'inline', true | first %}
-  {% if inline_video.url %}
-  <figure class="publication-figure">
-    <video controls playsinline preload="metadata" aria-label="{{ publication.title | escape }} video" src="{{ inline_video.url | relative_url }}"></video>
-  </figure>
-  {% elsif publication.image %}
+  {% if publication.image %}
   <figure class="publication-figure">
     <a href="{{ publication.image | replace: '.webp', '.png' | relative_url }}" aria-label="Enlarge figure">
       <img src="{{ publication.image | relative_url }}" alt="{{ publication.image_alt | escape }}">

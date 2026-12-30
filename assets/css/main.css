@@ -1334,8 +1334,7 @@ img { max-width: 100%; height: auto; }
   display: block;
   cursor: zoom-in;
 }
-.publication-figure img,
-.publication-figure video {
+.publication-figure img {
   display: block;
   width: 100%;
   border: 1px solid color-mix(in srgb, var(--border) 70%, transparent);
