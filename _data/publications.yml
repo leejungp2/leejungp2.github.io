@@ -7,6 +7,7 @@
 # image:    teaser figure (.webp); a same-named .png is used for the enlarged view.
 # abstract: original abstract text; leave empty to hide the section.
 # links:    buttons, in order (Paper, then PDF). A label of `PDF` gets the document icon.
+#           Set `inline: true` on a video link to show it in place of the detail teaser.
 # bibtex:   TODO(Jung) verify each entry.
 
 - slug: patchwork
@@ -19,9 +20,12 @@
   thumbnail: /assets/img/publications/patchwork-thumb.webp
   image_alt: Four document synthesis tasks shown side by side in chat and on the Patchwork canvas
   links:
+    - label: Paper
     - label: PDF
     - label: Video
       icon: video
+      url: /assets/video/patchwork-video-figure-3min.mp4
+      inline: true
 
 - slug: casesense
   group: international
